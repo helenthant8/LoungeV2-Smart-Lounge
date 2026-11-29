@@ -21,7 +21,7 @@ st.set_page_config(
 
 load_dotenv()
 
-PINK = "#ED1164"
+PINK = "#73052F"
 
 # DEMO CONFIGURATION — fictional benefit rules
 CARD_BENEFIT_RULES = {
@@ -472,20 +472,22 @@ def record_verified_guest(
 st.markdown(
     f"""
     <style>
+    
+    
     .main .block-container {{
         padding-top: 2rem;
         padding-bottom: 3rem;
         max-width: 1400px;
     }}
     .brand-kicker {{
-        color: {PINK};
+        color: #D4AF37;
         font-size: 12px;
         font-weight: 800;
         letter-spacing: 2px;
         margin-bottom: 8px;
     }}
     .hero {{
-        background: linear-gradient(115deg, #ED1164 0%, #B90B50 100%);
+        background: linear-gradient(115deg, #0B3D2E 0%, #176B4B 100%);
         color: white;
         padding: 28px 32px;
         border-radius: 18px;
@@ -503,15 +505,15 @@ st.markdown(
         font-size: 15px;
     }}
     div.stButton > button[kind="primary"] {{
-        background: {PINK};
-        border: 1px solid {PINK};
+        background: #D4AF37;
+        border: 1px solid #D4AF37;
         color: white;
         border-radius: 9px;
         font-weight: 700;
     }}
     div.stButton > button[kind="primary"]:hover {{
-        background: #B90B50;
-        border-color: #B90B50;
+        background: #B8962E;
+        border-color: #B8962E;
         color: white;
     }}
     </style>
@@ -537,20 +539,24 @@ except Exception as error:
 # 4. HEADER
 # ------------------------------------------------------------
 
-header_left, header_right = st.columns([4, 1])
+header_left, theme_column = st.columns([5, 2])
 
 with header_left:
-    st.markdown('<div class="brand-kicker">MARHABA · LOUNGE OPERATIONS</div>',
-                unsafe_allow_html=True)
+    st.image("assets/loungev2 gold.png", width=180)
+    st.markdown(
+    '<div class="brand-kicker">LOUNGEV2 · LOUNGE OPERATIONS</div>',
+    unsafe_allow_html=True
+)
     st.title("Reception Dashboard")
 
-with header_right:
-    st.markdown(
-        "<div style='text-align:right; padding-top:18px; "
-        "font-weight:700; color:#ED1164;'>SMART LOUNGE</div>",
-        unsafe_allow_html=True
-    )
 
+
+with theme_column:
+    selected_theme = st.selectbox(
+        "Theme",
+        ["🌙 Dark", "☀️ Light"],
+        key="dashboard_theme"
+    )
 st.markdown(
     """
     <section class="hero">
@@ -644,6 +650,11 @@ with verify_tab:
                     "This app does not scan or validate that QR."
                 )
             )
+            notification_channel = st.selectbox(
+                            "Notification channel",
+                            ["Email", "SMS", "Both"],
+                            help="Choose how the passenger will receive the access result."
+                        )
 
         with col2:
             cardholder_name = st.text_input(
@@ -673,23 +684,22 @@ with verify_tab:
                 "Passenger mobile (optional)",
                 placeholder="+971 50 123 4567"
             )
-
-            notification_channel = st.selectbox(
-                "Notification channel",
-                ["Email", "SMS", "Both"],
-                help="Choose how the passenger will receive the access result."
+            verified_by = st.text_input(
+                        "Reception staff name or staff ID *",
+                        placeholder="Example: STAFF001"
             )
 
-        verified_by = st.text_input(
-            "Reception staff name or staff ID *",
-            placeholder="Example: STAFF001"
-        )
+            
+
+       
 
         st.markdown("**Staff confirmation**")
         staff_confirmed = st.checkbox(
             "I have checked the passenger's eligibility and guest allowance "
             "using the authorised provider process, including where access is rejected."
         )
+
+
 
         notification_consent = st.checkbox(
             "The passenger has agreed to receive this access result by the selected contact method."
@@ -705,6 +715,7 @@ with verify_tab:
             type="primary",
             use_container_width=True
         )
+        
 
     if submitted:
         if not staff_confirmed:
@@ -1013,6 +1024,6 @@ with tables_tab:
 
 st.divider()
 st.caption(
-    "Marhaba Smart Lounge · Independent Learning Prototype · "
-    "Not an official Emirates, Marhaba, Visa or Mastercard system."
+    "LoungeV2 Smart Lounge · Independent Learning Prototype · "
+    "Not an official LoungeV2, Visa or Mastercard system."
 )
